@@ -20,7 +20,7 @@ function ProductImage({ src, alt, className = '', eager = false }) {
   return <img className={`product-image ${className}`} src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />;
 }
 
-const mockupSrc = './assets/mockup-atlas.png';
+const mockupSrc = './assets/mockup-atlas-transparent.png';
 
 function ExamCountdown() {
   const [days, setDays] = useState(() => getDaysUntilExam());

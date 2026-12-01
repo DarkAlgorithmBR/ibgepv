@@ -93,3 +93,11 @@ h1,h2,h3 { color: var(--ink); font-family: var(--title-font); font-weight: 800; 
   .gallery-card .product-image { height: 245px; }
   .mechanism-image { max-height: 440px; }
 }
+
+/* Recorte transparente e prévias sem faixa branca */
+.hero-media .product-image,
+.mid-pitch-media .product-image,
+.receive-image,
+.plan-image { border-radius: 0; box-shadow: none; }
+.gallery-card a { border: 0; background: transparent; box-shadow: none; }
+.gallery-card .product-image { height: auto; object-fit: initial; }

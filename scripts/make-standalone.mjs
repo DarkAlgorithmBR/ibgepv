@@ -34,6 +34,7 @@ await Promise.all([
 // Keep local image URLs working when index.html is opened directly as a file.
 const imageNames = [
   'mockup-atlas.png',
+  'mockup-atlas-transparent.png',
   ...Array.from({ length: 5 }, (_, index) => `mapa-0${index + 1}.png`),
   ...Array.from({ length: 4 }, (_, index) => `bonus-0${index + 1}.png`)
 ];
