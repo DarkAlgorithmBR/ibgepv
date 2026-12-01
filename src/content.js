@@ -102,8 +102,8 @@ export const content = {
     ['O material garante aprovação?', 'Não. A aprovação e a contratação dependem do desempenho, da classificação e das regras do processo seletivo.'],
     ['Como funciona a garantia?', 'A página de referência informa garantia de 7 dias. As condições completas devem ser confirmadas antes da publicação.'],
     ['O material é oficial do IBGE?', 'Não. É um material independente de apoio e não representa o IBGE.'],
-    ['Onde vejo o checkout?', 'O link de compra ainda será inserido nesta versão local.']
+    ['Onde vejo o checkout?', 'Clique no botão da oferta para abrir a página de pagamento.']
   ],
   closing: 'Use os mapas como apoio para revisar Português, Matemática e Conhecimentos Técnicos do processo seletivo.',
-  closingNote: 'Condições comerciais e link de compra serão confirmados antes da publicação.'
+  closingNote: 'Confira os detalhes da compra no checkout.'
 };

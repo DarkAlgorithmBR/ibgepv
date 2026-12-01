@@ -98,14 +98,14 @@ function App() {
     </div></section>
 
     <section className="section offer" id="oferta"><div className="content content--720 section-flow">
-      <SectionTitle eyebrow="SUA OFERTA" title="Tudo o que será liberado para você" lead="Conheça a composição prevista do Atlas. Os detalhes comerciais ainda podem ser atualizados." />
+      <SectionTitle eyebrow="SUA OFERTA" title="Tudo o que será liberado para você" lead="Confira o que está incluído no plano completo." />
       <div className="value-stack"><p>CONTEÚDO DO PLANO COMPLETO</p><ul>{content.offer.items.map(item => <li key={item}><span>{item}</span><strong>Incluído</strong></li>)}</ul></div>
       <article className="plan-card"><p className="plan-badge">{content.mapCount} MAPAS + {bonusCount} BÔNUS</p><p className="plan-kicker">PLANO COMPLETO</p><h3>{content.productName}</h3>
         <ProductImage src={mockupSrc} alt="Mockup do plano completo do Atlas Visual" className="plan-image" />
         <ul className="plan-included">{content.offer.items.map(item => <li key={item}><Check size={19} aria-hidden="true" />{item}</li>)}</ul>
         <div className="price"><small>Pagamento único</small><strong>{comercial.price}</strong></div>
-        <button className="btn btn--disabled" type="button" disabled aria-describedby="checkout-status">Link de compra a inserir<span aria-hidden="true">→</span></button>
-        <p className="checkout-status" id="checkout-status">O checkout será conectado quando você confirmar o endereço.</p>
+        <a className="btn" href={comercial.checkoutUrl}>QUERO GARANTIR O ATLAS POR {comercial.price}<span aria-hidden="true">→</span></a>
+
         <div className="payment-trust"><span><ShieldCheck size={18} aria-hidden="true" />Garantia informada: {comercial.guaranteeDays} dias</span><span><FileCheck2 size={18} aria-hidden="true" />Material digital</span></div>
       </article>
     </div></section>
