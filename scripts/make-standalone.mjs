@@ -7,7 +7,7 @@ const distRoot = resolve(projectRoot, 'dist');
 let html = await readFile(resolve(distRoot, 'app.html'), 'utf8');
 
 const cssTag = html.match(/<link[^>]+href="([^"]+\.css)"[^>]*>/i);
-const jsTag = html.match(/<script[^>]+src="([^"]+\.js)"[^>]*><\/script>/i);
+const jsTag = html.match(/<script type="module"[^>]*src="([^"]+\.js)"[^>]*><\/script>/i);
 if (!cssTag || !jsTag) throw new Error('Vite build assets were not found in dist/app.html.');
 
 const assetPath = (url) => resolve(distRoot, url.replace(/^\//, ''));
