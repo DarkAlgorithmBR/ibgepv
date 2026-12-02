@@ -101,3 +101,19 @@ h1,h2,h3 { color: var(--ink); font-family: var(--title-font); font-weight: 800; 
 .plan-image { border-radius: 0; box-shadow: none; }
 .gallery-card a { border: 0; background: transparent; box-shadow: none; }
 .gallery-card .product-image { height: auto; object-fit: initial; }
+.gallery-marquee{width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+.gallery-track{display:flex;width:max-content;animation:gallery-loop 100s linear infinite}
+.gallery-set{display:flex;gap:16px;padding-right:16px}
+.gallery-set .gallery-card{flex:0 0 clamp(210px,22vw,270px);width:clamp(210px,22vw,270px)}
+.gallery-track:hover,.gallery-track:focus-within,.gallery-marquee.is-paused .gallery-track{animation-play-state:paused}
+.gallery-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px}
+.gallery-pause{border:1px solid var(--ink);border-radius:999px;padding:9px 18px;background:#fff;color:var(--ink);font-weight:800;cursor:pointer}
+.gallery-pause:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+@keyframes gallery-loop{to{transform:translateX(-50%)}}
+.mechanism-layout--steps{display:block;max-width:980px}
+.mechanism-layout--steps .mechanism-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.mechanism-layout--steps .mechanism-list li{border:1px solid #ffffff33;border-radius:16px;padding:22px;background:#ffffff0d}
+.mid-pitch-grid--text{grid-template-columns:1fr;max-width:780px;text-align:center}
+.mid-pitch-grid--text .mid-pitch-copy .eyebrow{text-align:center}
+@media(max-width:680px){.gallery-set{gap:12px;padding-right:12px}.gallery-set .gallery-card{flex-basis:210px;width:210px}.mechanism-layout--steps .mechanism-list{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.gallery-track{animation:none}}

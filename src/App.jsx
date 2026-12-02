@@ -42,6 +42,7 @@ function ExamCountdown() {
 
 function App() {
   const bonusCount = content.bonuses.length;
+  const [galleryPaused, setGalleryPaused] = useState(false);
   return <>
   <main>
     <ExamCountdown />
@@ -49,7 +50,7 @@ function App() {
       <div className="content content--880 hero-flow">
         <p className="hero-pill"><span aria-hidden="true" />{content.hero.badge}</p>
         <h1 id="hero-title">{content.hero.headline}</h1>
-        <figure className="hero-media"><ProductImage src={mockupSrc} alt="Mockup do Atlas Visual da Aprovação com capa e cinco mapas" eager /><figcaption>Mockup ilustrativo. Veja os cinco mapas originais em tamanho completo logo abaixo.</figcaption></figure>
+        <figure className="hero-media"><ProductImage src={mockupSrc} alt="Mockup do Atlas Visual da Aprovação com capa e páginas" eager /><figcaption>Mockup ilustrativo. Veja os 20 mapas originais em tamanho completo logo abaixo.</figcaption></figure>
         <p className="hero-sub">{content.hero.subtitle}</p>
         <CTA href="#previas">{content.hero.cta}</CTA>
         <ul className="hero-bullets">{content.hero.bullets.map(item => <li key={item}><Check size={19} aria-hidden="true" />{item}</li>)}</ul>
@@ -65,18 +66,21 @@ function App() {
 
     <section className="section section--tint gallery" id="previas"><div className="content content--1180 section-flow">
       <SectionTitle eyebrow="PRÉVIAS DO MATERIAL" title={content.gallery.title} lead={content.gallery.lead} />
-      <div className="gallery-grid" role="region" aria-label="Cinco mapas reais do Atlas Visual" tabIndex={0}>{content.gallery.slots.map(item => <figure className="gallery-card" key={item.src}><a href={item.src} target="_blank" rel="noopener noreferrer" aria-label={`Abrir ${item.title} em tamanho completo`}><ProductImage src={item.src} alt={item.title} /></a><figcaption>{item.title}</figcaption></figure>)}</div>
-      <p className="gallery-hint">Deslize para ver todos os mapas. Toque em uma página para ampliar.</p>
+      <div className={'gallery-marquee ' + (galleryPaused ? 'is-paused' : '')} role="region" aria-label="20 mapas reais do Atlas Visual">
+        <div className="gallery-track">{[0, 1].map(copy => <div className="gallery-set" key={copy} aria-hidden={copy === 1 ? true : undefined}>
+          {content.gallery.slots.map(item => <figure className="gallery-card" key={copy + '-' + item.src}><a href={item.src} target="_blank" rel="noopener noreferrer" tabIndex={copy === 1 ? -1 : undefined} aria-label={'Abrir ' + item.title + ' em tamanho completo'}><ProductImage src={item.src} alt={copy === 1 ? '' : item.title} /></a><figcaption>{item.title}</figcaption></figure>)}
+        </div>)}</div>
+      </div>
+      <div className="gallery-controls"><button className="gallery-pause" type="button" onClick={() => setGalleryPaused(value => !value)} aria-pressed={galleryPaused}>{galleryPaused ? 'Continuar rolagem' : 'Pausar rolagem'}</button><p className="gallery-hint">Arraste para navegar. Toque em um mapa para ampliar.</p></div>
     </div></section>
 
     <section className="section mechanism"><div className="content content--1120 section-flow">
       <SectionTitle eyebrow="COMO USAR" title={content.mechanism.title} lead={content.mechanism.lead} />
-      <div className="mechanism-layout"><ProductImage src="./assets/mapa-01.png" alt="Mapa visual 01: O IBGE e o 12º Censo Agropecuário, Florestal e Aquícola" className="mechanism-image" /><ol className="mechanism-list">{content.mechanism.steps.map(item => <li key={item.title}><span>{item.number}</span><div><h3>{item.title}</h3><p>{item.text}</p></div></li>)}</ol></div>
+      <div className="mechanism-layout mechanism-layout--steps"><ol className="mechanism-list">{content.mechanism.steps.map(item => <li key={item.title}><span>{item.number}</span><div><h3>{item.title}</h3><p>{item.text}</p></div></li>)}</ol></div>
       <p className="mechanism-close">{content.mechanism.close}</p><CTA />
     </div></section>
 
-    <section className="section mid-pitch"><div className="content content--1040 mid-pitch-grid">
-      <figure className="mid-pitch-media"><ProductImage src={mockupSrc} alt="Mockup do Atlas Visual da Aprovação" /><figcaption>Prévia visual da coleção</figcaption></figure>
+    <section className="section mid-pitch"><div className="content content--1040 mid-pitch-grid mid-pitch-grid--text">
       <div className="mid-pitch-copy"><p className="eyebrow">REVISÃO POR ASSUNTO</p><h2>{content.pitch.title}</h2><p>{content.pitch.text}</p><CTA /></div>
     </div></section>
 
@@ -87,7 +91,6 @@ function App() {
 
     <section className="section section--tint receive"><div className="content content--1000 section-flow">
       <SectionTitle title={content.benefits.title} lead={content.benefits.lead} />
-      <ProductImage src={mockupSrc} alt="Mockup da coleção Atlas Visual com cinco mapas em destaque" className="receive-image" />
       <article className="receive-card"><p className="access-badge">{content.mapCount} MAPAS VISUAIS + {bonusCount} BÔNUS</p><h3>{content.productName}</h3><ul>{content.benefits.items.map(item => <li key={item}><Check size={19} aria-hidden="true" /><span>{item}</span></li>)}</ul></article>
     </div></section>
 
@@ -101,7 +104,6 @@ function App() {
       <SectionTitle eyebrow="SUA OFERTA" title="Tudo o que será liberado para você" lead="Confira o que está incluído no plano completo." />
       <div className="value-stack"><p>CONTEÚDO DO PLANO COMPLETO</p><ul>{content.offer.items.map(item => <li key={item}><span>{item}</span><strong>Incluído</strong></li>)}</ul></div>
       <article className="plan-card"><p className="plan-badge">{content.mapCount} MAPAS + {bonusCount} BÔNUS</p><p className="plan-kicker">PLANO COMPLETO</p><h3>{content.productName}</h3>
-        <ProductImage src={mockupSrc} alt="Mockup do plano completo do Atlas Visual" className="plan-image" />
         <ul className="plan-included">{content.offer.items.map(item => <li key={item}><Check size={19} aria-hidden="true" />{item}</li>)}</ul>
         <div className="price"><small>Pagamento único</small><strong>{comercial.price}</strong></div>
         <a className="btn" href={comercial.checkoutUrl}>QUERO GARANTIR O ATLAS POR {comercial.price}<span aria-hidden="true">→</span></a>

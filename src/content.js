@@ -20,14 +20,29 @@ export const content = {
     bridge: 'Quem busca aprovação precisa revisar os conteúdos da prova. O Atlas reúne os temas em páginas visuais para consulta.'
   },
   gallery: {
-    title: 'Veja as páginas reais antes de decidir.',
-    lead: 'Explore os cinco primeiros mapas de Conhecimentos Técnicos. Estas são páginas reais do material.',
+    title: 'Veja 20 mapas reais do Atlas.',
+    lead: 'Explore os 20 primeiros mapas de Conhecimentos Técnicos em uma prévia contínua. Toque em qualquer página para ler em tamanho completo.',
     slots: [
       { title: 'Mapa 01 · O IBGE e o 12º Censo', src: './assets/mapa-01.png' },
       { title: 'Mapa 02 · Coleta 2027 × referência 2026', src: './assets/mapa-02.png' },
       { title: 'Mapa 03 · Data × período de referência', src: './assets/mapa-03.png' },
       { title: 'Mapa 04 · Estrutura permanente × temporária', src: './assets/mapa-04.png' },
-      { title: 'Mapa 05 · Hierarquia no campo', src: './assets/mapa-05.png' }
+      { title: 'Mapa 05 · Hierarquia no campo', src: './assets/mapa-05.png' },
+      { title: 'Mapa 06 · A rotina do recenseador', src: './assets/mapa-06.png' },
+      { title: 'Mapa 07 · Instrumentos de trabalho', src: './assets/mapa-07.png' },
+      { title: 'Mapa 08 · Setor censitário', src: './assets/mapa-08.png' },
+      { title: 'Mapa 09 · Como ler o mapa do setor', src: './assets/mapa-09.png' },
+      { title: 'Mapa 10 · O DMC na coleta', src: './assets/mapa-10.png' },
+      { title: 'Mapa 11 · Descritivo do setor', src: './assets/mapa-11.png' },
+      { title: 'Mapa 12 · Da UF ao setor', src: './assets/mapa-12.png' },
+      { title: 'Mapa 13 · Situação × tipo do setor', src: './assets/mapa-13.png' },
+      { title: 'Mapa 14 · Tipos de setor', src: './assets/mapa-14.png' },
+      { title: 'Mapa 15 · Povos e comunidades tradicionais', src: './assets/mapa-15.png' },
+      { title: 'Mapa 16 · Área de interesse operacional', src: './assets/mapa-16.png' },
+      { title: 'Mapa 17 · Endereço: 7 componentes', src: './assets/mapa-17.png' },
+      { title: 'Mapa 18 · Latitude e longitude', src: './assets/mapa-18.png' },
+      { title: 'Mapa 19 · Unidade recenseável', src: './assets/mapa-19.png' },
+      { title: 'Mapa 20 · Subsistência ou lazer', src: './assets/mapa-20.png' }
     ]
   },
   mechanism: {
@@ -43,7 +58,7 @@ export const content = {
   },
   pitch: {
     title: 'Quando precisar retomar um assunto, encontre o mapa correspondente.',
-    text: 'O Atlas organiza o conteúdo em páginas visuais por tema. Você já pode examinar cinco mapas completos de Conhecimentos Técnicos nas prévias acima.'
+    text: 'O Atlas organiza o conteúdo em páginas visuais por tema. Você já pode examinar 20 mapas completos de Conhecimentos Técnicos nas prévias acima.'
   },
   audiences: {
     title: 'O Atlas pode apoiar diferentes momentos de revisão.',
@@ -59,7 +74,7 @@ export const content = {
   },
   benefits: {
     title: 'O que está descrito no Atlas Visual.',
-    lead: 'O plano do Atlas cobre as três áreas do edital. Os cinco primeiros mapas podem ser vistos nesta página.',
+    lead: 'O plano do Atlas cobre as três áreas do edital. Os 20 primeiros mapas podem ser vistos nesta página.',
     items: [
       '60 mapas visuais para Recenseador do IBGE.',
       '15 mapas de Português.',

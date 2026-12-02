@@ -35,7 +35,7 @@ await Promise.all([
 const imageNames = [
   'mockup-atlas.png',
   'mockup-atlas-transparent.png',
-  ...Array.from({ length: 5 }, (_, index) => `mapa-0${index + 1}.png`),
+    ...Array.from({ length: 20 }, (_, index) => `mapa-${String(index + 1).padStart(2, '0')}.png`),
   ...Array.from({ length: 4 }, (_, index) => `bonus-0${index + 1}.png`)
 ];
 const localAssets = resolve(projectRoot, 'assets');
