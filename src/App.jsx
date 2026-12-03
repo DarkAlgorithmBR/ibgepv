@@ -42,7 +42,6 @@ function ExamCountdown() {
 
 function App() {
   const bonusCount = content.bonuses.length;
-  const [galleryPaused, setGalleryPaused] = useState(false);
   return <>
   <main>
     <ExamCountdown />
@@ -66,12 +65,15 @@ function App() {
 
     <section className="section section--tint gallery" id="previas"><div className="content content--1180 section-flow">
       <SectionTitle eyebrow="PRÉVIAS DO MATERIAL" title={content.gallery.title} lead={content.gallery.lead} />
-      <div className={'gallery-marquee ' + (galleryPaused ? 'is-paused' : '')} role="region" aria-label="20 mapas reais do Atlas Visual">
+      <div className="gallery-marquee" role="region" aria-label="20 mapas reais do Atlas Visual">
         <div className="gallery-track">{[0, 1].map(copy => <div className="gallery-set" key={copy} aria-hidden={copy === 1 ? true : undefined}>
           {content.gallery.slots.map(item => <figure className="gallery-card" key={copy + '-' + item.src}><a href={item.src} target="_blank" rel="noopener noreferrer" tabIndex={copy === 1 ? -1 : undefined} aria-label={'Abrir ' + item.title + ' em tamanho completo'}><ProductImage src={item.src} alt={copy === 1 ? '' : item.title} /></a><figcaption>{item.title}</figcaption></figure>)}
         </div>)}</div>
       </div>
-      <div className="gallery-controls"><button className="gallery-pause" type="button" onClick={() => setGalleryPaused(value => !value)} aria-pressed={galleryPaused}>{galleryPaused ? 'Continuar rolagem' : 'Pausar rolagem'}</button><p className="gallery-hint">Arraste para navegar. Toque em um mapa para ampliar.</p></div>
+      <div className="gallery-controls">
+        <CTA>Obter os {content.mapCount} mapas + bônus por {comercial.price}</CTA>
+        <p className="gallery-hint">Arraste para navegar. Toque em um mapa para ampliar.</p>
+      </div>
     </div></section>
 
     <section className="section mechanism"><div className="content content--1120 section-flow">

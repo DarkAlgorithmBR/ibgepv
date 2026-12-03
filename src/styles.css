@@ -105,10 +105,8 @@ h1,h2,h3 { color: var(--ink); font-family: var(--title-font); font-weight: 800; 
 .gallery-track{display:flex;width:max-content;animation:gallery-loop 100s linear infinite}
 .gallery-set{display:flex;gap:16px;padding-right:16px}
 .gallery-set .gallery-card{flex:0 0 clamp(210px,22vw,270px);width:clamp(210px,22vw,270px)}
-.gallery-track:hover,.gallery-track:focus-within,.gallery-marquee.is-paused .gallery-track{animation-play-state:paused}
-.gallery-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px}
-.gallery-pause{border:1px solid var(--ink);border-radius:999px;padding:9px 18px;background:#fff;color:var(--ink);font-weight:800;cursor:pointer}
-.gallery-pause:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.gallery-track:hover,.gallery-track:focus-within{animation-play-state:paused}
+.gallery-controls{display:flex;flex-direction:column;align-items:center;gap:12px}
 @keyframes gallery-loop{to{transform:translateX(-50%)}}
 .mechanism-layout--steps{display:block;max-width:980px}
 .mechanism-layout--steps .mechanism-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
